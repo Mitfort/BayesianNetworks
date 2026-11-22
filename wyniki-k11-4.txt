@@ -1,0 +1,75 @@
+=== ZESTAW: data\zestawy\k11 ===
+
+--- ZADANIE 4.1: Statystyki danych uczących (dane.csv) ---
+Liczba wszystkich wierszy: 8000
+Liczba wierszy w pełni obserwowanych: 1488
+Odsetek braków dla każdej zmiennej:
+  D: 0/8000 (0.00%)
+  I: 4947/8000 (61.84%)
+  M: 459/8000 (5.74%)
+  Q: 554/8000 (6.93%)
+  A: 1181/8000 (14.76%)
+  G: 1497/8000 (18.71%)
+  S: 0/8000 (0.00%)
+  L: 706/8000 (8.82%)
+  H: 972/8000 (12.15%)
+
+--- ZADANIE 4.2: Sieć ekspercka MLE i największe CPD ---
+Największa tablica CPD: zmienna=G, rodzice=['D', 'I', 'M'], kształt=(3, 2, 2, 2), liczba parametrów=24
+Nieobserwowane konfiguracje rodziców: 0/8
+
+--- ZADANIE 4.3: Odpowiedzi na zapytania (zapytania.txt) ---
+  P(G)  =>  A 0.485, B 0.165, C 0.350
+  P(L)  =>  Bad 0.463, Good 0.537
+  P(I)  =>  Dumb 0.448, Intelligent 0.552
+  P(H)  =>  No 0.453, Yes 0.547
+  P(G | D==Hard, I==Intelligent)  =>  A 0.504, B 0.314, C 0.182
+  P(G | D==Easy, I==Dumb)  =>  A 0.224, B 0.309, C 0.467
+  P(I | G==A, S==Good)  =>  Dumb 0.061, Intelligent 0.939
+  P(I | G==C)  =>  Dumb 0.870, Intelligent 0.130
+  P(I | G==C, D==Hard)  =>  Dumb 0.812, Intelligent 0.188
+  P(D | G==C)  =>  Easy 0.353, Hard 0.647
+  P(G, L | S==Good)  =>  (G = A, L = Bad) 0.061, (G = A, L = Good) 0.536, (G = B, L = Bad) 0.083, (G = B, L = Good) 0.074, (G = C, L = Bad) 0.229, (G = C, L = Good) 0.017
+  P(G | M==High)  =>  A 0.522, B 0.164, C 0.313
+  P(M | G==A, L==Good)  =>  Low 0.323, High 0.677
+  P(H | I==Intelligent)  =>  No 0.252, Yes 0.748
+  P(I | H==Yes)  =>  Dumb 0.246, Intelligent 0.754
+  P(I | G==A, H==No, Q==High)  =>  Dumb 0.122, Intelligent 0.878
+  MAP(G)  =>  G=A (P=0.485)
+  MAP(G | D==Easy, I==Intelligent)  =>  G=A (P=0.969)
+  MAP(D, H | Q==Low, S==Bad)  =>  D=Hard, H=No (P=0.351)
+
+--- ZADANIE 4.4: Ewaluacja na test.csv i modele bazowe ---
+  Graf ekspercki (MLE)                       | średni log P =  -5.3390 | wiersze P=0:    2 | trafność G = 0.784
+  Model bez krawędzi (MLE)                   | średni log P =  -6.7722 | wiersze P=0:    0 | trafność G = 0.490
+  Klasyfikator większościowy (G=C)           | średni log P =      nd. | wiersze P=0:  nd. | trafność G = 0.490
+
+[1] Rozumowanie przyczynowe (Q -> A):
+  Bez obserwacji:      P(A) = Low 0.320, Medium 0.156, High 0.524
+  Po obserwacji Q=Low: P(A | Q==Low) = Low 0.745, Medium 0.179, High 0.076
+
+[2] Rozumowanie diagnostyczne (Q <- A):
+  Bez obserwacji:      P(Q) = Low 0.384, High 0.616
+  Po obserwacji A=Low: P(Q | A==Low) = Low 0.894, High 0.106
+
+[3] Explaining away (v-struktura: D -> G <- I):
+  Krok 1 (przed obserwacją):   P(D) = Easy 0.576, Hard 0.424
+  Krok 2 (skutek G=C):      P(D | G==C) = Easy 0.353, Hard 0.647
+  Krok 3 (+ przyczyna I=Intelligent): P(D | G==C, I==Intelligent) = Easy 0.066, Hard 0.934
+
+Analiza d-separacji (is_dconnected vs rozkłady liczbowe):
+  Trójka (D, I | M): is_dconnected=False [d-ODDZIELONE] | max|P(I|M=Low,D=Easy) - P(I|M=Low,D=Hard)| = 0.000000
+    P(I | M==Low, D==Easy) -> Dumb 0.448, Intelligent 0.552
+    P(I | M==Low, D==Hard) -> Dumb 0.448, Intelligent 0.552
+  Trójka (D, I | Q): is_dconnected=False [d-ODDZIELONE] | max|P(I|Q=Low,D=Easy) - P(I|Q=Low,D=Hard)| = 0.000000
+    P(I | Q==Low, D==Easy) -> Dumb 0.448, Intelligent 0.552
+    P(I | Q==Low, D==Hard) -> Dumb 0.448, Intelligent 0.552
+  Trójka (D, I | A): is_dconnected=False [d-ODDZIELONE] | max|P(I|A=Low,D=Easy) - P(I|A=Low,D=Hard)| = 0.000000
+    P(I | A==Low, D==Easy) -> Dumb 0.448, Intelligent 0.552
+    P(I | A==Low, D==Hard) -> Dumb 0.448, Intelligent 0.552
+  Trójka (D, I | G): is_dconnected=True [d-POŁĄCZONE] | max|P(I|G=A,D=Easy) - P(I|G=A,D=Hard)| = 0.144372
+    P(I | G==A, D==Easy) -> Dumb 0.158, Intelligent 0.842
+    P(I | G==A, D==Hard) -> Dumb 0.014, Intelligent 0.986
+  Trójka (D, I | L): is_dconnected=True [d-POŁĄCZONE] | max|P(I|L=Bad,D=Easy) - P(I|L=Bad,D=Hard)| = 0.150906
+    P(I | L==Bad, D==Easy) -> Dumb 0.808, Intelligent 0.192
+    P(I | L==Bad, D==Hard) -> Dumb 0.657, Intelligent 0.343

@@ -13,18 +13,16 @@ class OpisZestawu:
         self.forbidden_edges: list[tuple[str,str]] = [(u,v) for u,v in json_data.get("forbidden_edges", {})]
         self.tiers:list[list[str]] = [list(tiers) for tiers in json_data.get("tiers", {})]
 
-        @property
-        def states(self)->dict[str,list[str]]:
-            return {nazwa: list(spec[states])
-                    for nazwa, spec in self.variable.items()
-                   }
+    @property
+    def states(self) -> dict[str, list[str]]:
+        return {nazwa: spec["states"] for nazwa, spec in self.variables.items()}
 
 @dataclass(frozen=True)
 class Zapytanie:
     typ:Literal["P", "MAP"]
     cele: list[str]
     warunki: dict[str,str] = field(default_factory=dict)
-    numer_linii = int | None = None
+    numer_linii: int | None = None
     
     def __str__(self) -> str:
         cele_tekst = ", ".join(self.cele)
@@ -53,7 +51,7 @@ class ZbiorDanych:
         for kolumna in self.df.columns:
             braki = int(self.df[kolumna].isna().sum())
             procent = (braki / n *100.0) if n>0 else 0.0
-        wynik[kolumna]= (braki, procent)
+            wynik[kolumna]= (braki, procent)
         return wynik
 
 

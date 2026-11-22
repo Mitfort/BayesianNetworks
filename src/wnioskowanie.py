@@ -12,7 +12,7 @@ class WynikZapytaniaP:
     cele: list[str]
     warunki: dict[str, str]
     stany_celow: dict[str, list[str]]
-    tablica = np.ndarray
+    tablica: np.ndarray
 
     def rozklad_slownik(self) ->dict[tuple[str, ...], float]:
         kombinacje = product(*(self.stany_celow[v] for v  in self.cele))
@@ -35,7 +35,7 @@ class WynikZapytaniaMAP:
     cele: list[str]
     warunki: dict[str, str]
     konfiguracja: dict [str, str]
-    prawdopodobienstwo = float
+    prawdopodobienstwo: float
 
     def __str__(self) -> str:
         przypisania = ", ".join(
@@ -65,7 +65,7 @@ class SilnikWnioskowania:
                 tablica = np.take(tablica, indeksy_stanow, axis = os_idx)
 
         stany_celow = {v: self.opis.states[v] for v in cele}
-        return WynikZapytaniaP(cele = list(cele), warunki=dict(warunki or {}), stany_celow=stany_celow, tablica=np.ndarray(tablica, dtype=float))
+        return WynikZapytaniaP(cele = list(cele), warunki=dict(warunki or {}), stany_celow=stany_celow, tablica=np.asarray(tablica, dtype=float))
 
 
     def wykonaj_map(self, cele: list [str], warunki: dict[str,str] | None = None) -> WynikZapytaniaMAP:
@@ -86,7 +86,7 @@ class SilnikWnioskowania:
             return self.wykonaj_map(zapytanie.cele, zapytanie.warunki)
         raise ValueError(f"Nieobsługiwany typ zapytania: {zapytanie.typ}")
 
-    def odpowiedz_na_wszystkie(self, zapytania: list[Zapytanie]) -> list[tuple[Zapytanie, WynikZapytaniaP, WynikZapytaniaMAP]]:
+    def odpowiedz_na_wszystkie(self, zapytania: list[Zapytanie]) -> list[tuple[Zapytanie, WynikZapytaniaP | WynikZapytaniaMAP]]:
         return [(z, self.odpowiedz(z)) for z in zapytania]
 
     

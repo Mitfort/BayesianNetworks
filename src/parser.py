@@ -1,19 +1,17 @@
 from pathlib import Path
 from src.models import OpisZestawu, ZbiorDanych, Zapytanie, ZestawDanych
+import csv
 import json
 import keyword
 import re
 import numpy as np
 import pandas as pd
 
-class BladWalidacjiDanych:
+class BladWalidacjiDanych(ValueError):
     def __init__(self, lokalizajca:str, komunikat: str):
         self.lokalizacja = lokalizajca
         self.komunikat = komunikat
         super().__init__(f"[{lokalizajca}] {komunikat}")
-
-
-
 
 class Parser: 
     DOZWOLONE_POLA = {"meta", "variables","expert_edges","required_edges","forbidden_edges", "tiers"}
@@ -59,9 +57,7 @@ class Parser:
         nieznane_pola = [klucz for klucz in json_data.keys() if klucz not in self.DOZWOLONE_POLA]
         if nieznane_pola:
             raise BladWalidacjiDanych("$", f"Niedozwolone pola na najwyższym poziomie: {nieznane_pola}")
-        if "meta" not in json_data and not isinstance(json_data["meta"], dict):
-            raise BladWalidacjiDanych("meta", "Pole 'meta' musi być obiektem JSON.")
-        if "variables" not in json_data and not isinstance(json_data["variables"], dict):
+        if "variables" not in json_data or not isinstance(json_data["variables"], dict):
             raise BladWalidacjiDanych("variables", "Brak wymaganego pola 'variables' lub nie jest ono obiektem.")
 
         variables = json_data["variables"]
@@ -75,10 +71,10 @@ class Parser:
             if not isinstance(spec, dict):
                 raise BladWalidacjiDanych(sciezka_zmiennej, "Definicja zmiennej musi być obiektem JSON.")
 
-            nieznane_pola_zmiennej = set(spec.keys()) - {"descriptiob", "states"}
+            nieznane_pola_zmiennej = set(spec.keys()) - {"description", "states"}
             if nieznane_pola_zmiennej:
                 raise BladWalidacjiDanych(sciezka_zmiennej,f"Nieznane pola w definicji zmiennej: {sorted(nieznane_pola_zmiennej)}")
-            if "states" not in spec and not isinstance(spec["states"], list):
+            if "states" not in spec or not isinstance(spec["states"], list):
                 raise BladWalidacjiDanych(f"{sciezka_zmiennej}.states", "Zmienna musi posiadać listę stanów 'states'.")
             stany = spec["states"]
             if len(stany) < 2:
@@ -94,20 +90,20 @@ class Parser:
                     raise BladWalidacjiDanych(sciezka_stanu, f"Powtórzony stan '{stan}'.")
                 widziane_stany.add(stan)
 
-            dozwolone_zmienne = set(variables.keys())
+        dozwolone_zmienne = set(variables.keys())
 
-            for pole_krawedzi in ("expert_edges", "required_edges", "forbidden_edges"):
-                if pole_krawedzi in json_data:
-                    self._waliduj_krawedzie(json_data[pole_krawedzi], pole_krawedzi, dozwolone_zmienne)
+        for pole_krawedzi in ("expert_edges", "required_edges", "forbidden_edges"):
+            if pole_krawedzi in json_data:
+                self._waliduj_krawedzie(json_data[pole_krawedzi], pole_krawedzi, dozwolone_zmienne)
 
-            if "expert_edges" in json_data:
-                self._sprawdz_brak_cykli(json_data["expert_edges"], dozwolone_zmienne)
-            if "tiers" in json_data:
-                self._waliduj_warstwy(json_data["tiers"], dozwolone_zmienne)
+        if "expert_edges" in json_data:
+            self._sprawdz_brak_cykli(json_data["expert_edges"], dozwolone_zmienne)
+        if "tiers" in json_data:
+            self._waliduj_warstwy(json_data["tiers"], dozwolone_zmienne)
 
     def _waliduj_identyfikator(self, nazwa: str, sciezka: str, rola: str) ->None:
-        if not self.WZORZEC_NAZWY.match(nazwa):
-            raise BladWalidacjiDanych(sciezka, f"Nazwa {rola} '{nazwa}' jest słowem kluczowym Pythona lub słowem zarezerwowanym.")
+        if not self.WZORZEC_NAZWY.fullmatch(nazwa) or keyword.iskeyword(nazwa) or nazwa in self.SLOWA_ZAREZERWOWANE:
+            raise BladWalidacjiDanych(sciezka, f"Niedozwolona nazwa {rola}: '{nazwa}'.")
 
     def _waliduj_krawedzie(self, krawiedzie: object, pole: str, dozwolone_zmienne: set[str]) ->None:
         if not isinstance(krawiedzie, list):
@@ -126,7 +122,7 @@ class Parser:
         for u, v in krawedzie:
             graf[u].append(v)
 
-        stan_odwiedzin: dict[str, list[str]] = {v : [] for v in dozwolone_zmienne}
+        stan_odwiedzin = dict.fromkeys(dozwolone_zmienne, 0)
         stos: list[str] = []
 
         def dfs(u:str) ->None:
@@ -139,8 +135,8 @@ class Parser:
                     raise BladWalidacjiDanych("expert_edges", f"Wykryto cykl w grafie eksperckim: {cykl}")
                 if stan_odwiedzin[v] == 0:
                     dfs(v)
-                stos.pop()
-                stan_odwiedzin[u] = 2 # 0 = nieodwiedzony, 1 = w trakcie odwiedzania (na stosie), 2 = zakończony
+            stos.pop()
+            stan_odwiedzin[u] = 2 # 0 = nieodwiedzony, 1 = w trakcie odwiedzania (na stosie), 2 = zakończony
 
         for zmienna in dozwolone_zmienne:
             if stan_odwiedzin[zmienna] == 0:
@@ -150,14 +146,14 @@ class Parser:
         if not isinstance(warstwy, list):
             raise BladWalidacjiDanych("tiers", "Pole 'tiers' musi być listą warstw.")
 
-        uzyte_zmienne = set[str] = set() 
+        uzyte_zmienne: set[str] = set()
         for t_idx, warstwa in enumerate(warstwy):
             sciezka_warstwy = f"tiers[{t_idx}]"
             if not isinstance(warstwa, list):
                 raise BladWalidacjiDanych(sciezka_warstwy, "Każda warstwa w 'tiers' musi być listą.")
 
             for v_idx, zmienna in enumerate(warstwa):
-                sciezka_zmiennej = f"{sciezka_warstwy}[{"v_idx"}]"
+                sciezka_zmiennej = f"{sciezka_warstwy}[{v_idx}]"
                 if not isinstance(zmienna, str) or zmienna not in dozwolone_zmienne:
                     raise BladWalidacjiDanych (sciezka_zmiennej, f"Nieznana zmienna '{zmienna}' w definicji warstw.")
                 if zmienna in uzyte_zmienne:
@@ -186,7 +182,7 @@ class Parser:
         oczekiwane_zmienne = list(opis.variables.keys())
 
         with open(sciezka, "r", encoding="utf-8", newline="") as plik:
-            reader = pd.csv.reader(plik)
+            reader = csv.reader(plik)
             naglowek = next(reader, None)
 
             if naglowek is None:

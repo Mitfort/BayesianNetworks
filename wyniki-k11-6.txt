@@ -1,0 +1,154 @@
+Zestaw k11: trening 8000, pełne 1488, test 2000
+6.1  Graf ekspercki, pięć startów EM
+  seed=0  kroki M=21  L0=-61500.4236  L=-36982.3282  min ΔL=0.00734043
+  seed=1  kroki M=23  L0=-55656.4393  L=-36982.3239  min ΔL=0.00614059
+  seed=2  kroki M=18  L0=-53958.3035  L=-36982.3370  min ΔL=0.00785789
+  seed=3  kroki M=23  L0=-51874.9346  L=-36982.3263  min ΔL=0.00690873
+  seed=4  kroki M=21  L0=-54802.7591  L=-36982.3331  min ΔL=0.00687240
+DiscreteEM pgmpy a MLE na pełnych wierszach: max |ΔCPD|=0.0000000000
+
+MLE pełne
+  L_test=-inf  średni log P=-inf  P=0: 4  trafność G=0.7860
+  D: model [Easy 0.671, Hard 0.329], test {'Easy': 0.5835, 'Hard': 0.4165}
+  I: model [Dumb 0.463, Intelligent 0.537], test {'Dumb': 0.69, 'Intelligent': 0.31}
+  M: model [Low 0.349, High 0.651], test {'Low': 0.376, 'High': 0.624}
+  Q: model [Low 0.378, High 0.622], test {'Low': 0.3735, 'High': 0.6265}
+  A: model [Low 0.303, Medium 0.144, High 0.553], test {'Low': 0.307, 'Medium': 0.1455, 'High': 0.5475}
+  G: model [A 0.501, B 0.161, C 0.337], test {'A': 0.3235, 'B': 0.1865, 'C': 0.49}
+  S: model [Bad 0.263, Good 0.737], test {'Bad': 0.6155, 'Good': 0.3845}
+  L: model [Bad 0.447, Good 0.553], test {'Bad': 0.589, 'Good': 0.411}
+  H: model [No 0.445, Yes 0.555], test {'No': 0.565, 'Yes': 0.435}
+  P(G) => A 0.501, B 0.161, C 0.337
+  P(L) => Bad 0.447, Good 0.553
+  P(I) => Dumb 0.463, Intelligent 0.537
+  P(H) => No 0.445, Yes 0.555
+  P(G | D==Hard, I==Intelligent) => A 0.499, B 0.307, C 0.194
+  P(G | D==Easy, I==Dumb) => A 0.199, B 0.313, C 0.488
+  P(I | G==A, S==Good) => Dumb 0.062, Intelligent 0.938
+  P(I | G==C) => Dumb 0.891, Intelligent 0.109
+  P(I | G==C, D==Hard) => Dumb 0.813, Intelligent 0.187
+  P(D | G==C) => Easy 0.457, Hard 0.543
+  P(G, L | S==Good) => (G = A, L = Bad) 0.054, (G = A, L = Good) 0.568, (G = B, L = Bad) 0.079, (G = B, L = Good) 0.065, (G = C, L = Bad) 0.219, (G = C, L = Good) 0.016
+  P(G | M==High) => A 0.543, B 0.157, C 0.299
+  P(M | G==A, L==Good) => Low 0.295, High 0.705
+  P(H | I==Intelligent) => No 0.225, Yes 0.775
+  P(I | H==Yes) => Dumb 0.250, Intelligent 0.750
+  P(I | G==A, H==No, Q==High) => Dumb 0.125, Intelligent 0.875
+  MAP(G) => G=A (P=0.501)
+  MAP(G | D==Easy, I==Intelligent) => G=A (P=0.972)
+  MAP(D, H | Q==Low, S==Bad) => D=Easy, H=No (P=0.400)
+
+MLE rodziny
+  L_test=-inf  średni log P=-inf  P=0: 2  trafność G=0.7840
+  D: model [Easy 0.576, Hard 0.424], test {'Easy': 0.5835, 'Hard': 0.4165}
+  I: model [Dumb 0.448, Intelligent 0.552], test {'Dumb': 0.69, 'Intelligent': 0.31}
+  M: model [Low 0.371, High 0.629], test {'Low': 0.376, 'High': 0.624}
+  Q: model [Low 0.384, High 0.616], test {'Low': 0.3735, 'High': 0.6265}
+  A: model [Low 0.320, Medium 0.156, High 0.524], test {'Low': 0.307, 'Medium': 0.1455, 'High': 0.5475}
+  G: model [A 0.485, B 0.165, C 0.350], test {'A': 0.3235, 'B': 0.1865, 'C': 0.49}
+  S: model [Bad 0.258, Good 0.742], test {'Bad': 0.6155, 'Good': 0.3845}
+  L: model [Bad 0.463, Good 0.537], test {'Bad': 0.589, 'Good': 0.411}
+  H: model [No 0.453, Yes 0.547], test {'No': 0.565, 'Yes': 0.435}
+  P(G) => A 0.485, B 0.165, C 0.350
+  P(L) => Bad 0.463, Good 0.537
+  P(I) => Dumb 0.448, Intelligent 0.552
+  P(H) => No 0.453, Yes 0.547
+  P(G | D==Hard, I==Intelligent) => A 0.504, B 0.314, C 0.182
+  P(G | D==Easy, I==Dumb) => A 0.224, B 0.309, C 0.467
+  P(I | G==A, S==Good) => Dumb 0.061, Intelligent 0.939
+  P(I | G==C) => Dumb 0.870, Intelligent 0.130
+  P(I | G==C, D==Hard) => Dumb 0.812, Intelligent 0.188
+  P(D | G==C) => Easy 0.353, Hard 0.647
+  P(G, L | S==Good) => (G = A, L = Bad) 0.061, (G = A, L = Good) 0.536, (G = B, L = Bad) 0.083, (G = B, L = Good) 0.074, (G = C, L = Bad) 0.229, (G = C, L = Good) 0.017
+  P(G | M==High) => A 0.522, B 0.164, C 0.313
+  P(M | G==A, L==Good) => Low 0.323, High 0.677
+  P(H | I==Intelligent) => No 0.252, Yes 0.748
+  P(I | H==Yes) => Dumb 0.246, Intelligent 0.754
+  P(I | G==A, H==No, Q==High) => Dumb 0.122, Intelligent 0.878
+  MAP(G) => G=A (P=0.485)
+  MAP(G | D==Easy, I==Intelligent) => G=A (P=0.969)
+  MAP(D, H | Q==Low, S==Bad) => D=Hard, H=No (P=0.351)
+
+EM
+  L_test=-10107.3483  średni log P=-5.05367  P=0: 0  trafność G=0.7880
+  D: model [Easy 0.576, Hard 0.425], test {'Easy': 0.5835, 'Hard': 0.4165}
+  I: model [Dumb 0.689, Intelligent 0.311], test {'Dumb': 0.69, 'Intelligent': 0.31}
+  M: model [Low 0.371, High 0.629], test {'Low': 0.376, 'High': 0.624}
+  Q: model [Low 0.385, High 0.615], test {'Low': 0.3735, 'High': 0.6265}
+  A: model [Low 0.321, Medium 0.158, High 0.522], test {'Low': 0.307, 'Medium': 0.1455, 'High': 0.5475}
+  G: model [A 0.327, B 0.175, C 0.498], test {'A': 0.3235, 'B': 0.1865, 'C': 0.49}
+  S: model [Bad 0.611, Good 0.389], test {'Bad': 0.6155, 'Good': 0.3845}
+  L: model [Bad 0.588, Good 0.412], test {'Bad': 0.589, 'Good': 0.411}
+  H: model [No 0.566, Yes 0.434], test {'No': 0.565, 'Yes': 0.435}
+  P(G) => A 0.327, B 0.175, C 0.498
+  P(L) => Bad 0.588, Good 0.412
+  P(I) => Dumb 0.689, Intelligent 0.311
+  P(H) => No 0.566, Yes 0.434
+  P(G | D==Hard, I==Intelligent) => A 0.507, B 0.305, C 0.188
+  P(G | D==Easy, I==Dumb) => A 0.210, B 0.319, C 0.471
+  P(I | G==A, S==Good) => Dumb 0.056, Intelligent 0.944
+  P(I | G==C) => Dumb 0.946, Intelligent 0.054
+  P(I | G==C, D==Hard) => Dumb 0.920, Intelligent 0.080
+  P(D | G==C) => Easy 0.379, Hard 0.621
+  P(G, L | S==Good) => (G = A, L = Bad) 0.058, (G = A, L = Good) 0.543, (G = B, L = Bad) 0.081, (G = B, L = Good) 0.073, (G = C, L = Bad) 0.229, (G = C, L = Good) 0.016
+  P(G | M==High) => A 0.361, B 0.185, C 0.454
+  P(M | G==A, L==Good) => Low 0.305, High 0.695
+  P(H | I==Intelligent) => No 0.248, Yes 0.752
+  P(I | H==Yes) => Dumb 0.462, Intelligent 0.538
+  P(I | G==A, H==No, Q==High) => Dumb 0.265, Intelligent 0.735
+  MAP(G) => G=C (P=0.498)
+  MAP(G | D==Easy, I==Intelligent) => G=A (P=0.969)
+  MAP(D, H | Q==Low, S==Bad) => D=Hard, H=No (P=0.356)
+
+6.2  Uczenie struktury
+
+ekspercki: [('A', 'L'), ('D', 'G'), ('G', 'H'), ('G', 'L'), ('I', 'G'), ('I', 'S'), ('M', 'G'), ('Q', 'A')]
+  Dodane: []  Usunięte: []
+  k=38  L_train=-36982.3239  BIC_obserwowane=-37153.0806  równoważny ekspertowi: True
+  L_test=-10107.3483  średni log P=-5.05367  P=0: 0  trafność G=0.7880
+
+pełne bez wiedzy: [('A', 'L'), ('A', 'Q'), ('D', 'A'), ('D', 'G'), ('D', 'I'), ('D', 'Q'), ('G', 'H'), ('G', 'I'), ('G', 'L'), ('I', 'S'), ('L', 'H'), ('M', 'G')]
+  Dodane: [('A', 'Q'), ('D', 'A'), ('D', 'I'), ('D', 'Q'), ('G', 'I'), ('L', 'H')]  Usunięte: [('I', 'G'), ('Q', 'A')]
+  seed=0  kroki M=21  L0=-56136.2939  L=-35999.4889  min ΔL=0.00743465
+  seed=1  kroki M=22  L0=-56128.9343  L=-35999.4855  min ΔL=0.00544470
+  seed=2  kroki M=23  L0=-52457.8328  L=-35999.4892  min ΔL=0.00759970
+  seed=3  kroki M=21  L0=-52333.8660  L=-35999.4895  min ΔL=0.00781973
+  seed=4  kroki M=24  L0=-53353.1987  L=-35999.4884  min ΔL=0.00717982
+  k=43  L_train=-35999.4855  BIC_obserwowane=-36192.7103  równoważny ekspertowi: False
+  L_test=-9780.2200  średni log P=-4.89011  P=0: 0  trafność G=0.7905
+
+pełne z wiedzą: [('A', 'L'), ('D', 'A'), ('D', 'G'), ('G', 'H'), ('G', 'L'), ('I', 'G'), ('I', 'S'), ('L', 'H'), ('M', 'G'), ('Q', 'A')]
+  Dodane: [('D', 'A'), ('L', 'H')]  Usunięte: []
+  seed=0  kroki M=20  L0=-47998.1163  L=-35970.3174  min ΔL=0.00725066
+  seed=1  kroki M=24  L0=-54814.2863  L=-35970.3138  min ΔL=0.00587651
+  seed=2  kroki M=18  L0=-56527.5517  L=-35970.3263  min ΔL=0.00799014
+  seed=3  kroki M=23  L0=-53228.6559  L=-35970.3182  min ΔL=0.00791575
+  seed=4  kroki M=22  L0=-53199.2572  L=-35970.3206  min ΔL=0.00652661
+  k=45  L_train=-35970.3138  BIC_obserwowane=-36172.5257  równoważny ekspertowi: False
+  L_test=-9775.7797  średni log P=-4.88789  P=0: 0  trafność G=0.7955
+
+wszystkie po imputacji z wiedzą: [('A', 'L'), ('D', 'A'), ('D', 'G'), ('G', 'H'), ('G', 'L'), ('I', 'G'), ('I', 'S'), ('L', 'H'), ('M', 'G'), ('Q', 'A')]
+  Dodane: [('D', 'A'), ('L', 'H')]  Usunięte: []
+  k=45  L_train=-35970.3138  BIC_obserwowane=-36172.5257  równoważny ekspertowi: False
+  L_test=-9775.7797  średni log P=-4.88789  P=0: 0  trafność G=0.7955
+
+Model końcowy: pełne z wiedzą (najwyższy BIC na obserwowanym treningu).
+  TV=0.03811  MAP(D, H | Q==Low, S==Bad): D=Hard, H=No (P=0.356) => D=Hard, H=No (P=0.367)
+  TV=0.01107  P(G | D==Hard, I==Intelligent): A 0.507, B 0.305, C 0.188 => A 0.508, B 0.316, C 0.177
+  TV=0.01045  P(I | H==Yes): Dumb 0.462, Intelligent 0.538 => Dumb 0.473, Intelligent 0.527
+  TV=0.00895  P(H | I==Intelligent): No 0.248, Yes 0.752 => No 0.257, Yes 0.743
+  TV=0.00735  P(I | G==A, H==No, Q==High): Dumb 0.265, Intelligent 0.735 => Dumb 0.258, Intelligent 0.742
+  TV=0.00663  P(G, L | S==Good): (G = A, L = Bad) 0.058, (G = A, L = Good) 0.543, (G = B, L = Bad) 0.081, (G = B, L = Good) 0.073, (G = C, L = Bad) 0.229, (G = C, L = Good) 0.016 => (G = A, L = Bad) 0.058, (G = A, L = Good) 0.543, (G = B, L = Bad) 0.088, (G = B, L = Good) 0.070, (G = C, L = Bad) 0.225, (G = C, L = Good) 0.016
+  TV=0.00488  P(I | G==C, D==Hard): Dumb 0.920, Intelligent 0.080 => Dumb 0.925, Intelligent 0.075
+  TV=0.00331  P(I | G==C): Dumb 0.946, Intelligent 0.054 => Dumb 0.950, Intelligent 0.050
+  TV=0.00246  P(H): No 0.566, Yes 0.434 => No 0.563, Yes 0.437
+  TV=0.00204  P(L): Bad 0.588, Good 0.412 => Bad 0.586, Good 0.414
+  TV=0.00200  P(G): A 0.327, B 0.175, C 0.498 => A 0.325, B 0.177, C 0.498
+  TV=0.00200  MAP(G): G=C (P=0.498) => G=C (P=0.498)
+  TV=0.00170  P(G | D==Easy, I==Dumb): A 0.210, B 0.319, C 0.471 => A 0.209, B 0.321, C 0.471
+  TV=0.00166  P(G | M==High): A 0.361, B 0.185, C 0.454 => A 0.359, B 0.186, C 0.454
+  TV=0.00100  P(I | G==A, S==Good): Dumb 0.056, Intelligent 0.944 => Dumb 0.055, Intelligent 0.945
+  TV=0.00091  MAP(G | D==Easy, I==Intelligent): G=A (P=0.969) => G=A (P=0.970)
+  TV=0.00062  P(I): Dumb 0.689, Intelligent 0.311 => Dumb 0.690, Intelligent 0.310
+  TV=0.00057  P(M | G==A, L==Good): Low 0.305, High 0.695 => Low 0.305, High 0.695
+  TV=0.00037  P(D | G==C): Easy 0.379, Hard 0.621 => Easy 0.379, Hard 0.621
