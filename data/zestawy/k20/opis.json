@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "description": "Zestaw k20 – wariant modelu student"
+  },
+  "variables": {
+    "D": {
+      "description": "trudność kursu",
+      "states": [
+        "Easy",
+        "Hard"
+      ]
+    },
+    "I": {
+      "description": "zdolności studenta",
+      "states": [
+        "Dumb",
+        "Intelligent"
+      ]
+    },
+    "M": {
+      "description": "motywacja studenta",
+      "states": [
+        "Low",
+        "High"
+      ]
+    },
+    "A": {
+      "description": "frekwencja na zajęciach",
+      "states": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    "G": {
+      "description": "ocena z kursu",
+      "states": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "S": {
+      "description": "wynik testu SAT",
+      "states": [
+        "Bad",
+        "Good"
+      ]
+    },
+    "L": {
+      "description": "list polecający",
+      "states": [
+        "Bad",
+        "Good"
+      ]
+    },
+    "B": {
+      "description": "stypendium naukowe",
+      "states": [
+        "No",
+        "Yes"
+      ]
+    }
+  },
+  "expert_edges": [
+    [
+      "A",
+      "G"
+    ],
+    [
+      "D",
+      "A"
+    ],
+    [
+      "D",
+      "G"
+    ],
+    [
+      "G",
+      "B"
+    ],
+    [
+      "G",
+      "L"
+    ],
+    [
+      "I",
+      "G"
+    ],
+    [
+      "I",
+      "S"
+    ],
+    [
+      "M",
+      "B"
+    ],
+    [
+      "M",
+      "G"
+    ],
+    [
+      "S",
+      "B"
+    ],
+    [
+      "S",
+      "L"
+    ]
+  ],
+  "required_edges": [
+    [
+      "D",
+      "G"
+    ],
+    [
+      "G",
+      "L"
+    ],
+    [
+      "I",
+      "G"
+    ],
+    [
+      "I",
+      "S"
+    ]
+  ],
+  "forbidden_edges": [
+    [
+      "A",
+      "L"
+    ],
+    [
+      "D",
+      "M"
+    ],
+    [
+      "M",
+      "L"
+    ],
+    [
+      "S",
+      "G"
+    ]
+  ],
+  "tiers": [
+    [
+      "D",
+      "I",
+      "M"
+    ],
+    [
+      "A"
+    ],
+    [
+      "G",
+      "S"
+    ],
+    [
+      "L",
+      "B"
+    ]
+  ]
+}

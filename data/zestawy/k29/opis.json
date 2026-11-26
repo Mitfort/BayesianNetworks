@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "description": "Zestaw k29 – wariant modelu student"
+  },
+  "variables": {
+    "D": {
+      "description": "trudność kursu",
+      "states": [
+        "Easy",
+        "Hard"
+      ]
+    },
+    "I": {
+      "description": "zdolności studenta",
+      "states": [
+        "Dumb",
+        "Intelligent"
+      ]
+    },
+    "M": {
+      "description": "motywacja studenta",
+      "states": [
+        "Low",
+        "High"
+      ]
+    },
+    "T": {
+      "description": "czas poświęcony na naukę",
+      "states": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    "G": {
+      "description": "ocena z kursu",
+      "states": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "S": {
+      "description": "wynik testu SAT",
+      "states": [
+        "Bad",
+        "Good"
+      ]
+    },
+    "L": {
+      "description": "list polecający",
+      "states": [
+        "Bad",
+        "Good"
+      ]
+    },
+    "R": {
+      "description": "rekrutacja na studia magisterskie",
+      "states": [
+        "Rejected",
+        "Waitlisted",
+        "Admitted"
+      ]
+    }
+  },
+  "expert_edges": [
+    [
+      "D",
+      "G"
+    ],
+    [
+      "G",
+      "L"
+    ],
+    [
+      "I",
+      "G"
+    ],
+    [
+      "I",
+      "S"
+    ],
+    [
+      "I",
+      "T"
+    ],
+    [
+      "L",
+      "R"
+    ],
+    [
+      "M",
+      "T"
+    ],
+    [
+      "S",
+      "R"
+    ],
+    [
+      "T",
+      "S"
+    ]
+  ],
+  "required_edges": [
+    [
+      "D",
+      "G"
+    ],
+    [
+      "G",
+      "L"
+    ],
+    [
+      "I",
+      "G"
+    ],
+    [
+      "I",
+      "S"
+    ]
+  ],
+  "forbidden_edges": [
+    [
+      "I",
+      "D"
+    ],
+    [
+      "M",
+      "D"
+    ],
+    [
+      "M",
+      "R"
+    ],
+    [
+      "S",
+      "G"
+    ]
+  ],
+  "tiers": [
+    [
+      "D",
+      "I",
+      "M"
+    ],
+    [
+      "T"
+    ],
+    [
+      "G",
+      "S"
+    ],
+    [
+      "L"
+    ],
+    [
+      "R"
+    ]
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "description": "Zestaw k03 – wariant modelu student"
+  },
+  "variables": {
+    "D": {
+      "description": "trudność kursu",
+      "states": [
+        "Easy",
+        "Hard"
+      ]
+    },
+    "I": {
+      "description": "zdolności studenta",
+      "states": [
+        "Dumb",
+        "Intelligent"
+      ]
+    },
+    "W": {
+      "description": "praca zarobkowa w trakcie studiów",
+      "states": [
+        "No",
+        "Yes"
+      ]
+    },
+    "Q": {
+      "description": "jakość prowadzącego",
+      "states": [
+        "Low",
+        "High"
+      ]
+    },
+    "T": {
+      "description": "czas poświęcony na naukę",
+      "states": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    "G": {
+      "description": "ocena z kursu",
+      "states": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "S": {
+      "description": "wynik testu SAT",
+      "states": [
+        "Bad",
+        "Good"
+      ]
+    },
+    "L": {
+      "description": "list polecający",
+      "states": [
+        "Bad",
+        "Good"
+      ]
+    },
+    "H": {
+      "description": "oferta pracy po kursie",
+      "states": [
+        "No",
+        "Yes"
+      ]
+    }
+  },
+  "expert_edges": [
+    [
+      "D",
+      "G"
+    ],
+    [
+      "G",
+      "L"
+    ],
+    [
+      "I",
+      "G"
+    ],
+    [
+      "I",
+      "S"
+    ],
+    [
+      "I",
+      "T"
+    ],
+    [
+      "L",
+      "H"
+    ],
+    [
+      "Q",
+      "L"
+    ],
+    [
+      "T",
+      "H"
+    ],
+    [
+      "W",
+      "G"
+    ]
+  ],
+  "required_edges": [
+    [
+      "D",
+      "G"
+    ],
+    [
+      "G",
+      "L"
+    ],
+    [
+      "I",
+      "G"
+    ],
+    [
+      "I",
+      "S"
+    ]
+  ],
+  "forbidden_edges": [
+    [
+      "D",
+      "Q"
+    ],
+    [
+      "D",
+      "T"
+    ],
+    [
+      "G",
+      "S"
+    ],
+    [
+      "Q",
+      "H"
+    ]
+  ],
+  "tiers": [
+    [
+      "D",
+      "I",
+      "W",
+      "Q"
+    ],
+    [
+      "T"
+    ],
+    [
+      "G",
+      "S"
+    ],
+    [
+      "L"
+    ],
+    [
+      "H"
+    ]
+  ]
+}

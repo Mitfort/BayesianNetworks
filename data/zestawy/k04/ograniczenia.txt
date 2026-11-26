@@ -1,0 +1,10 @@
+# Zapytania z ograniczeniami do zadań na 8 pkt
+P(G | I==Intelligent or E==No)
+P(D | not A in {Medium, High} or Q==High)
+P(D | atleast(2, L==Bad, G==A, I==Intelligent))
+P(Q | S==Good and (I==Dumb or G in {A, B}))
+P(E | not (D==Easy or H!=No) and Q==High)
+P(I | G==B and S==Good and E==No)
+P(I | atmost(1, H==Yes, A==High, G in {A, B}) and L==Good)
+P(E | (D==Hard and A==Medium and G==B) or (Q!=Low and I!=Dumb and H!=Yes))
+P(Q | D==Hard and I==Intelligent and L==Good and G==C and S==Bad)

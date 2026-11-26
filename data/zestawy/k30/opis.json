@@ -1,0 +1,184 @@
+{
+  "meta": {
+    "description": "Zestaw k30 – wariant modelu student"
+  },
+  "variables": {
+    "D": {
+      "description": "trudność kursu",
+      "states": [
+        "Easy",
+        "Hard"
+      ]
+    },
+    "I": {
+      "description": "zdolności studenta",
+      "states": [
+        "Dumb",
+        "Intelligent"
+      ]
+    },
+    "M": {
+      "description": "motywacja studenta",
+      "states": [
+        "Low",
+        "High"
+      ]
+    },
+    "T": {
+      "description": "czas poświęcony na naukę",
+      "states": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    "G": {
+      "description": "ocena z kursu",
+      "states": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "S": {
+      "description": "wynik testu SAT",
+      "states": [
+        "Bad",
+        "Good"
+      ]
+    },
+    "L": {
+      "description": "list polecający",
+      "states": [
+        "Bad",
+        "Good"
+      ]
+    },
+    "B": {
+      "description": "stypendium naukowe",
+      "states": [
+        "No",
+        "Yes"
+      ]
+    },
+    "R": {
+      "description": "rekrutacja na studia magisterskie",
+      "states": [
+        "Rejected",
+        "Waitlisted",
+        "Admitted"
+      ]
+    }
+  },
+  "expert_edges": [
+    [
+      "D",
+      "G"
+    ],
+    [
+      "D",
+      "T"
+    ],
+    [
+      "G",
+      "B"
+    ],
+    [
+      "G",
+      "L"
+    ],
+    [
+      "G",
+      "R"
+    ],
+    [
+      "I",
+      "G"
+    ],
+    [
+      "I",
+      "L"
+    ],
+    [
+      "I",
+      "S"
+    ],
+    [
+      "L",
+      "R"
+    ],
+    [
+      "M",
+      "G"
+    ],
+    [
+      "S",
+      "B"
+    ],
+    [
+      "S",
+      "L"
+    ],
+    [
+      "S",
+      "R"
+    ]
+  ],
+  "required_edges": [
+    [
+      "D",
+      "G"
+    ],
+    [
+      "G",
+      "L"
+    ],
+    [
+      "I",
+      "G"
+    ],
+    [
+      "I",
+      "S"
+    ]
+  ],
+  "forbidden_edges": [
+    [
+      "B",
+      "L"
+    ],
+    [
+      "D",
+      "R"
+    ],
+    [
+      "I",
+      "M"
+    ],
+    [
+      "I",
+      "T"
+    ]
+  ],
+  "tiers": [
+    [
+      "D",
+      "I",
+      "M"
+    ],
+    [
+      "T"
+    ],
+    [
+      "G",
+      "S"
+    ],
+    [
+      "L",
+      "B"
+    ],
+    [
+      "R"
+    ]
+  ]
+}

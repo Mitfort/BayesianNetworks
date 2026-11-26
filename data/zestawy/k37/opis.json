@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "description": "Zestaw k37 – wariant modelu student"
+  },
+  "variables": {
+    "D": {
+      "description": "trudność kursu",
+      "states": [
+        "Easy",
+        "Hard"
+      ]
+    },
+    "I": {
+      "description": "zdolności studenta",
+      "states": [
+        "Dumb",
+        "Intelligent"
+      ]
+    },
+    "M": {
+      "description": "motywacja studenta",
+      "states": [
+        "Low",
+        "High"
+      ]
+    },
+    "W": {
+      "description": "praca zarobkowa w trakcie studiów",
+      "states": [
+        "No",
+        "Yes"
+      ]
+    },
+    "A": {
+      "description": "frekwencja na zajęciach",
+      "states": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    "G": {
+      "description": "ocena z kursu",
+      "states": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "S": {
+      "description": "wynik testu SAT",
+      "states": [
+        "Bad",
+        "Good"
+      ]
+    },
+    "L": {
+      "description": "list polecający",
+      "states": [
+        "Bad",
+        "Good"
+      ]
+    },
+    "B": {
+      "description": "stypendium naukowe",
+      "states": [
+        "No",
+        "Yes"
+      ]
+    }
+  },
+  "expert_edges": [
+    [
+      "A",
+      "G"
+    ],
+    [
+      "D",
+      "A"
+    ],
+    [
+      "D",
+      "G"
+    ],
+    [
+      "D",
+      "L"
+    ],
+    [
+      "G",
+      "L"
+    ],
+    [
+      "I",
+      "G"
+    ],
+    [
+      "I",
+      "S"
+    ],
+    [
+      "M",
+      "G"
+    ],
+    [
+      "S",
+      "B"
+    ],
+    [
+      "W",
+      "A"
+    ]
+  ],
+  "required_edges": [
+    [
+      "D",
+      "G"
+    ],
+    [
+      "G",
+      "L"
+    ],
+    [
+      "I",
+      "G"
+    ],
+    [
+      "I",
+      "S"
+    ]
+  ],
+  "forbidden_edges": [
+    [
+      "B",
+      "L"
+    ],
+    [
+      "D",
+      "S"
+    ],
+    [
+      "D",
+      "W"
+    ],
+    [
+      "I",
+      "L"
+    ]
+  ],
+  "tiers": [
+    [
+      "D",
+      "I",
+      "M",
+      "W"
+    ],
+    [
+      "A"
+    ],
+    [
+      "G",
+      "S"
+    ],
+    [
+      "L",
+      "B"
+    ]
+  ]
+}

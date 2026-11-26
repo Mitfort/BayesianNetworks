@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "description": "Zestaw k32 – wariant modelu student"
+  },
+  "variables": {
+    "D": {
+      "description": "trudność kursu",
+      "states": [
+        "Easy",
+        "Hard"
+      ]
+    },
+    "I": {
+      "description": "zdolności studenta",
+      "states": [
+        "Dumb",
+        "Intelligent"
+      ]
+    },
+    "Q": {
+      "description": "jakość prowadzącego",
+      "states": [
+        "Low",
+        "High"
+      ]
+    },
+    "E": {
+      "description": "udział w kursie przygotowawczym",
+      "states": [
+        "No",
+        "Yes"
+      ]
+    },
+    "G": {
+      "description": "ocena z kursu",
+      "states": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "S": {
+      "description": "wynik testu SAT",
+      "states": [
+        "Bad",
+        "Good"
+      ]
+    },
+    "L": {
+      "description": "list polecający",
+      "states": [
+        "Bad",
+        "Good"
+      ]
+    },
+    "H": {
+      "description": "oferta pracy po kursie",
+      "states": [
+        "No",
+        "Yes"
+      ]
+    },
+    "R": {
+      "description": "rekrutacja na studia magisterskie",
+      "states": [
+        "Rejected",
+        "Waitlisted",
+        "Admitted"
+      ]
+    }
+  },
+  "expert_edges": [
+    [
+      "D",
+      "G"
+    ],
+    [
+      "E",
+      "G"
+    ],
+    [
+      "E",
+      "S"
+    ],
+    [
+      "G",
+      "H"
+    ],
+    [
+      "G",
+      "L"
+    ],
+    [
+      "I",
+      "G"
+    ],
+    [
+      "I",
+      "L"
+    ],
+    [
+      "I",
+      "R"
+    ],
+    [
+      "I",
+      "S"
+    ],
+    [
+      "L",
+      "H"
+    ],
+    [
+      "L",
+      "R"
+    ],
+    [
+      "Q",
+      "G"
+    ],
+    [
+      "S",
+      "H"
+    ],
+    [
+      "S",
+      "R"
+    ]
+  ],
+  "required_edges": [
+    [
+      "D",
+      "G"
+    ],
+    [
+      "G",
+      "L"
+    ],
+    [
+      "I",
+      "G"
+    ],
+    [
+      "I",
+      "S"
+    ]
+  ],
+  "forbidden_edges": [
+    [
+      "D",
+      "E"
+    ],
+    [
+      "E",
+      "L"
+    ],
+    [
+      "Q",
+      "R"
+    ],
+    [
+      "R",
+      "H"
+    ]
+  ],
+  "tiers": [
+    [
+      "D",
+      "I",
+      "Q"
+    ],
+    [
+      "E"
+    ],
+    [
+      "G",
+      "S"
+    ],
+    [
+      "L"
+    ],
+    [
+      "H",
+      "R"
+    ]
+  ]
+}

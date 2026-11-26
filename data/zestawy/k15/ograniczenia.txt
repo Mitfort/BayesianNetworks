@@ -1,0 +1,10 @@
+# Zapytania z ograniczeniami do zadań na 8 pkt
+P(D | E==No or I==Intelligent)
+P(T | not G!=B or R==Rejected)
+P(W | atleast(2, R==Waitlisted, I==Intelligent, L!=Good))
+P(D | L!=Bad and (S!=Good or R==Waitlisted))
+P(D | not (I==Intelligent or L!=Good) and S==Good)
+P(T | G==A and D==Hard and I==Dumb)
+P(T | atmost(1, G in {A, B}, I!=Intelligent, R!=Waitlisted) and E!=No)
+P(G | (D!=Hard and W!=Yes and E==No) or (I!=Dumb and S!=Bad and T==High))
+P(G | T in {Low, Medium} and S==Bad and I==Intelligent and R==Admitted and L==Bad and D==Easy)
